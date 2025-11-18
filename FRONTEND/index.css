@@ -1,0 +1,267 @@
+
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1f1f1f 100%);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Floating background elements */
+.floating-shapes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.1;
+  filter: blur(40px);
+}
+
+.shape-1 {
+  width: 300px;
+  height: 300px;
+  background: linear-gradient(135deg, #7fff00, #6fdd00);
+  top: -100px;
+  left: -100px;
+  animation: float 20s infinite ease-in-out;
+}
+
+.shape-2 {
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(135deg, #7fff00, #5fbf00);
+  bottom: -150px;
+  right: -150px;
+  animation: float-reverse 25s infinite ease-in-out;
+}
+
+.shape-3 {
+  width: 250px;
+  height: 250px;
+  background: #7fff00;
+  top: 50%;
+  right: -50px;
+  animation: float 30s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  25% {
+    transform: translateY(-30px) translateX(20px);
+  }
+  50% {
+    transform: translateY(-60px) translateX(-20px);
+  }
+  75% {
+    transform: translateY(-30px) translateX(20px);
+  }
+}
+
+@keyframes float-reverse {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  25% {
+    transform: translateY(30px) translateX(-20px);
+  }
+  50% {
+    transform: translateY(60px) translateX(20px);
+  }
+  75% {
+    transform: translateY(30px) translateX(-20px);
+  }
+}
+
+.container {
+  background-color: rgba(30, 30, 30, 0.95);
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(127, 255, 0, 0.1);
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+  border: 1px solid rgba(127, 255, 0, 0.15);
+  position: relative;
+  z-index: 10;
+}
+
+.header {
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  margin: 0 0 1.5rem 0;
+  color: #7fff00;
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  text-shadow: 0 0 20px rgba(127, 255, 0, 0.3);
+}
+
+.toggle {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 0;
+  background: rgba(50, 50, 50, 0.8);
+  border-radius: 12px;
+  padding: 0.25rem;
+  border: 1px solid rgba(127, 255, 0, 0.1);
+}
+
+.toggle button {
+  background: none;
+  border: none;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  color: #999;
+  transition: all 0.3s ease;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.toggle button.active {
+  color: #1a1a1a;
+  background: #7fff00;
+  box-shadow: 0 4px 20px rgba(127, 255, 0, 0.4);
+}
+
+.toggle button:hover:not(.active) {
+  color: #7fff00;
+}
+
+.card h2 {
+  margin: 0 0 1.5rem 0;
+  color: #7fff00;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.card {
+  margin-top: 1.5rem;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes inputGlow {
+  0% {
+    box-shadow: 0 0 0 3px rgba(127, 255, 0, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 15px 8px rgba(127, 255, 0, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 0 3px rgba(127, 255, 0, 0.15);
+  }
+}
+
+.card input {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+  border: 2px solid rgba(127, 255, 0, 0.2);
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  background-color: rgba(50, 50, 50, 0.8);
+  color: #fff;
+  animation: slideUp 0.5s ease-out;
+}
+
+.card input:focus {
+  outline: none;
+  border-color: #7fff00;
+  background-color: rgba(50, 50, 50, 0.95);
+  animation: inputGlow 1.5s ease-in-out;
+}
+
+.card input::placeholder {
+  color: #666;
+}
+
+.card button {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, #7fff00 0%, #6fdd00 100%);
+  color: #1a1a1a;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(127, 255, 0, 0.3);
+}
+
+.card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(127, 255, 0, 0.5);
+  background: linear-gradient(135deg, #8fff00 0%, #7fff00 100%);
+}
+
+.card button:active {
+  transform: translateY(0);
+}
+
+.spinner {
+  margin-top: 1rem;
+  color: #7fff00;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.error {
+  margin-top: 1rem;
+  color: #ff6b6b;
+  font-size: 0.9rem;
+  padding: 0.75rem;
+  background-color: rgba(255, 107, 107, 0.1);
+  border: 1px solid rgba(255, 107, 107, 0.3);
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.success {
+  margin-top: 1rem;
+  color: #7fff00;
+  font-size: 0.9rem;
+  padding: 0.75rem;
+  background-color: rgba(127, 255, 0, 0.1);
+  border: 1px solid rgba(127, 255, 0, 0.3);
+  border-radius: 8px;
+  font-weight: 500;
+}
